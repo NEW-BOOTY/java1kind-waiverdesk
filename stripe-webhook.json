@@ -1,0 +1,10 @@
+{
+  "webhook_id": "we_1UUzfgK5teGhzNDb1PyQJhBG",
+  "url": "https://waiver-desk.quotiesai.com/api/stripe-webhook",
+  "events": [
+    "checkout.session.completed",
+    "charge.refunded"
+  ],
+  "orphan_webhook_id": "we_1UUzf6K5teGhzNDblfbuwusS",
+  "note": "Orphan endpoint has an unrecoverable secret (connector cannot delete/disable endpoints); it will fail signature checks and Stripe will auto-disable it. Owner can delete it in Stripe Dashboard > Developers > Webhooks."
+}

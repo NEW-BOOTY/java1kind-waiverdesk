@@ -1,0 +1,26 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+# MANUAL ONLY. Deploys to Cloudflare Pages using owner-configured secrets.
+# Nothing deploys automatically. Configure CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID as repository secrets before ever running this.
+name: Deploy (manual, owner only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci || npm install
+      - run: npm run build
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name waiverdesk
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

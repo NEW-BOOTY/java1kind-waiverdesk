@@ -1,0 +1,302 @@
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+// Phase 4 published states. A state appears here ONLY after its official
+// source was re-opened and its page statements checked against the official
+// text (see PHASE4_VERIFICATION.md, 2026-10-27). Copy is a plain-language
+// summary of the official source — never a reproduction of statutory form
+// text, and never legal advice. Georgia, Michigan and Pennsylvania are
+// researched but HELD: no stable direct official URL could be confirmed, so
+// they get no page until they pass the same standard.
+import type { StateRecord } from './states';
+
+export interface PublishedState extends StateRecord {
+  statuteLabel: string;
+  hasStatutoryForm: boolean;
+  intro: string;
+  bullets: string[];
+  paperworkPoints: string[];
+  verifiedDate: string;
+  checkoutUrl?: string;
+  sourceNote?: string;
+}
+
+const V = '2026-10-27';
+
+export const PUBLISHED_STATES: PublishedState[] = [
+  {
+    name: 'Arizona',
+    slug: 'arizona',
+    checkoutUrl: 'https://buy.stripe.com/fZu8wR1K86Sg0yWblAdQQ0I',
+    officialFormUrl: 'https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01008.htm',
+    keyRequirementsVerified: 'A.R.S. 33-1008: four statutory waiver and release forms; a waiver is effective only if it follows substantially one of the forms in the section and is signed by the claimant or authorized agent; a conditional release also requires evidence of payment.',
+    notes: 'Statutory-form state.',
+    verifyFlags: 'Phase 4 re-verified 2026-10-27.',
+    reviewStatus: 'verified',
+    statuteLabel: 'A.R.S. § 33-1008',
+    hasStatutoryForm: true,
+    intro: 'Arizona is a form state with teeth: under A.R.S. § 33-1008 a lien waiver that does not substantially follow one of the four forms printed in the statute is unenforceable. If you work in Arizona, the waiver paperwork is not a place for a house template.',
+    bullets: [
+      'The statute prints four forms: Conditional Waiver and Release on Progress Payment, Unconditional Waiver and Release on Progress Payment, Conditional Waiver and Release on Final Payment, and Unconditional Waiver and Release on Final Payment (§ 33-1008(D)).',
+      'A waiver or release is effective only if it follows substantially one of those forms and is signed by the claimant or the claimant\u2019s authorized agent; for a conditional release there must also be evidence of payment (§ 33-1008(A)).',
+      'No statement that waives, releases or hurts a lien claim is enforceable unless it is on a properly executed statutory waiver or the claimant has actually been paid in full for the claim (§ 33-1008(B)).',
+      'The unconditional forms carry a statutory Notice — printed in type at least as large as the largest type otherwise on the document — warning that the document waives rights unconditionally and states that you have already been paid.',
+    ],
+    paperworkPoints: [
+      'Match the form to the moment: conditional before the money lands, unconditional only after it has.',
+      'Keep evidence of payment with every conditional release — the statute makes it part of the release\u2019s effectiveness.',
+      'Log the through-date and the payment the waiver covers in your waiver tracker; Arizona disputes usually start with a mismatch there.',
+    ],
+    verifiedDate: V,
+    sourceNote: 'Arizona\u2019s legislature notes that the ARS text on azleg.gov is maintained for legislative drafting and that the official version of the Arizona Revised Statutes is published by Thomson Reuters. Read the linked section and confirm it for your situation.',
+  },
+  {
+    name: 'California',
+    slug: 'california',
+    checkoutUrl: 'https://buy.stripe.com/bJe14p1K86Sg95scpEdQQ0J',
+    officialFormUrl: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=8132',
+    keyRequirementsVerified: 'Civ. Code 8132/8134/8136/8138 prescribe four waiver and release forms; a release is unenforceable unless it is in substantially the form prescribed by the applicable section.',
+    notes: 'Statutory-form state.',
+    verifyFlags: 'Phase 4 re-verified 2026-10-27 (live-browser read of the official section).',
+    reviewStatus: 'verified',
+    statuteLabel: 'Civil Code §§ 8132, 8134, 8136, 8138',
+    hasStatutoryForm: true,
+    intro: 'California prescribes all four waiver forms in the Civil Code — conditional and unconditional, for progress and final payment. Each section carries its own Notice to Claimant, and the conditional forms are built around one idea: the waiver does nothing until the money actually arrives.',
+    bullets: [
+      'Four sections, four forms: § 8132 Conditional Waiver and Release on Progress Payment, § 8134 Unconditional on Progress Payment, § 8136 Conditional on Final Payment, § 8138 Unconditional on Final Payment. A release that is not in substantially the prescribed form is unenforceable.',
+      'A conditional waiver is effective only on the claimant\u2019s receipt of payment from a financial institution — signing it does not waive anything by itself.',
+      'The conditional progress form has an Identifying Information block (name of claimant, name of customer, job location, owner, through date) and an Exceptions block for amounts the waiver does not cover: unpaid retention, unpaid extras not included in a prior conditional waiver, and unpaid prior conditional waivers.',
+      'Signing a California waiver does not give up your contract rights — the forms state that the release does not affect a claim in an action to enforce any rights under the contract.',
+    ],
+    paperworkPoints: [
+      'Use the Exceptions block deliberately: list retention and unpaid extras on every conditional progress waiver.',
+      'Keep bank proof of receipt with each conditional waiver — effectiveness turns on it.',
+      'Track conditional vs. unconditional per payment in your waiver tracker; in California the pair should march in order, draw by draw.',
+    ],
+    verifiedDate: V,
+  },
+  {
+    name: 'Texas',
+    slug: 'texas',
+    checkoutUrl: 'https://buy.stripe.com/8x2cN73Sgb8w95s1L0dQQ0T',
+    officialFormUrl: 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.53.htm',
+    keyRequirementsVerified: 'Tex. Prop. Code 53.284(b)-(e) prescribe four statutory forms. A waiver and release is effective only if it substantially complies with one of the statutory forms or the claimant has actually received payment in good and sufficient funds in full, and it is signed by the claimant or the claimant\u2019s authorized agent (53.281).',
+    notes: 'Statutory-form state.',
+    verifyFlags: 'Phase 4 re-verified 2026-10-27.',
+    reviewStatus: 'verified',
+    statuteLabel: 'Property Code § 53.284',
+    hasStatutoryForm: true,
+    intro: 'Texas runs its lien waivers through Property Code subchapter L, and § 53.284 prints the only four forms that count. A Texas waiver that does not substantially comply with one of them is unenforceable — which cuts both ways: it protects you from bad house forms, and it means your own form has to be right.',
+    bullets: [
+      'The four statutory forms are at § 53.284(b)–(e): Conditional and Unconditional Waiver and Release on Progress Payment, and Conditional and Unconditional Waiver and Release on Final Payment.',
+      'Under § 53.281 a waiver and release is effective only if it substantially complies with one of the statutory forms, or the claimant has actually received payment in good and sufficient funds in full — and it must be signed by the claimant or the claimant\u2019s authorized agent. For a conditional release, evidence of payment must exist.',
+      'For original contracts executed on or after January 1, 2022, Texas waivers no longer need to be notarized (the legislature removed the old notarization requirement); a contract from before that date can still carry the old rule.',
+    ],
+    paperworkPoints: [
+      'Check the contract date before anyone asks you for a notarized waiver — post-2022 contracts follow the signature-only rule.',
+      'Attach evidence of payment to conditional releases and file it with the pay application it belongs to.',
+      'If a customer hands you their own waiver form, compare it against the § 53.284 forms before signing — substantial compliance is the enforceability test.',
+    ],
+    verifiedDate: V,
+  },
+  {
+    name: 'Florida',
+    slug: 'florida',
+    checkoutUrl: 'https://buy.stripe.com/cNidRb9cAdgE4Pc89odQQ0K',
+    officialFormUrl: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&Search_String=&URL=0700-0799/0713/Sections/0713.20.html',
+    keyRequirementsVerified: 'Fla. Stat. 713.20(2): a right to claim a lien may not be waived in advance and a lien right may be waived only to the extent of labor, services, or materials furnished. 713.20(4) and (5) give the forms for waiver/release upon progress payment and upon final payment.',
+    notes: 'Statutory-form state.',
+    verifyFlags: 'Phase 5 re-verified 2026-10-27: current-year (2026) Online Sunshine page confirmed in live browser.',
+    reviewStatus: 'verified',
+    statuteLabel: 'Fla. Stat. § 713.20',
+    hasStatutoryForm: true,
+    intro: 'Florida\u2019s § 713.20 does something most form states do not: it not only prints the progress and final waiver forms, it forbids anyone from making you use a different one. That makes the Florida page worth reading before your next pay application, not after.',
+    bullets: [
+      'A right to claim a lien may not be waived in advance; a lien right may be waived only to the extent of the labor, services or materials furnished, and an advance waiver is unenforceable (§ 713.20(2)).',
+      'When a waiver is required in exchange for a progress payment, it may be in substantially the form printed at § 713.20(4); for the final payment, the form at § 713.20(5).',
+      'No one may require a lienor to furnish a waiver or release different from the subsection (4) or (5) forms (§ 713.20(6)).',
+      'If you sign a waiver in exchange for a check, you may condition the waiver on the check actually being paid (§ 713.20(7)).',
+      'A waiver that is not substantially similar to the statutory forms is still enforceable according to its own terms (§ 713.20(8)) — read non-standard forms twice.',
+    ],
+    paperworkPoints: [
+      'If a customer insists on their own Florida form, § 713.20(6) is the section to point at — politely, and in writing.',
+      'Write the check condition onto the waiver when payment is by check and has not cleared.',
+      'Because non-standard forms can still bind you under (8), route any unfamiliar Florida waiver to your attorney before signing.',
+    ],
+    verifiedDate: V,
+    sourceNote: 'The linked page is the current-year (2026 Florida Statutes) Online Sunshine view of \u00a7 713.20, confirmed in a live-browser check on 2026-10-27: subsections (2) and (6) confirmed and the forms\u2019 date line reads (year).',
+  },
+  {
+    name: 'Illinois',
+    slug: 'illinois',
+    checkoutUrl: 'https://buy.stripe.com/00w4gB74s7WkdlI4XcdQQ0M',
+    officialFormUrl: 'https://ilga.gov/Legislation/ILCS/Articles?ActID=2254&ChapterID=63&Chapter=LIENS&MajorTopic=RIGHTS%20AND%20REMEDIES&Print=True',
+    keyRequirementsVerified: '770 ILCS 60/1(d): an agreement to waive any right to enforce or claim a lien under the Mechanics Lien Act in anticipation of a contract award is against public policy and unenforceable. No statutory waiver form is prescribed.',
+    notes: 'No-statutory-form state; sworn statement under 60/5.',
+    verifyFlags: 'Phase 4 re-verified 2026-10-27 (official ILGA Act text read).',
+    reviewStatus: 'verified',
+    statuteLabel: '770 ILCS 60/1 and 60/5',
+    hasStatutoryForm: false,
+    intro: 'Illinois prescribes no lien waiver form at all — and that is not the gap it looks like. The document Illinois law does prescribe, in detail, is the contractor\u2019s sworn statement, and the waiver rule is a single sentence every Illinois contractor should know before signing a contract.',
+    bullets: [
+      'An agreement to waive (or subordinate) any right to enforce or claim a lien under the Mechanics Lien Act, made in anticipation of and in consideration for the awarding of a contract or subcontract, is against public policy and unenforceable (770 ILCS 60/1(d)).',
+      'Taking additional security is not a waiver of lien rights unless the parties make it one by express agreement (60/1(c)).',
+      'Before an owner pays the contractor, the contractor must give a written statement under oath listing the parties furnishing labor, services, material, fixtures, apparatus, machinery or forms/form work, and the amounts due or to become due to each (60/5(a)).',
+      'For an owner-occupied single-family residence, the contractor must also give the owner a printed statutory notice, in at least 10-point boldface, that the law requires that sworn statement before any payments are made (60/5(b)).',
+    ],
+    paperworkPoints: [
+      'Build your draw routine around the sworn statement: update names and amounts due before every payment, not after.',
+      'Keep signed copies of each sworn statement with the pay application it supported.',
+      'If a contract asks you to waive lien rights up front, 60/1(d) is the section your attorney will cite — flag it before signing.',
+    ],
+    verifiedDate: V,
+  },
+  {
+    name: 'New York',
+    slug: 'new-york',
+    checkoutUrl: 'https://buy.stripe.com/14AcN71K85Oc6XkfBQdQQ0P',
+    officialFormUrl: 'https://www.nysenate.gov/legislation/laws/LIE/34',
+    keyRequirementsVerified: 'N.Y. Lien Law 34: any contract, agreement or understanding whereby the right to file or enforce a lien is waived is void as against public policy and wholly unenforceable; a written waiver executed and delivered simultaneously with or after payment is not precluded.',
+    notes: 'No-statutory-form state.',
+    verifyFlags: 'Phase 4 re-verified 2026-10-27 (official Senate page read in full).',
+    reviewStatus: 'verified',
+    statuteLabel: 'Lien Law § 34',
+    hasStatutoryForm: false,
+    intro: 'New York has no statutory waiver form, and § 34 of the Lien Law is short enough to memorize — which is good, because in New York the timing of a waiver matters more than its wording.',
+    bullets: [
+      'Any contract, agreement or understanding whereby the right to file or enforce a lien is waived is void as against public policy and wholly unenforceable (Lien Law § 34).',
+      'The section does not preclude a written waiver of the right to file a mechanic\u2019s lien that is executed and delivered by the contractor, subcontractor, material supplier or laborer simultaneously with or after payment for the labor performed or materials furnished.',
+      'A written agreement to subordinate, release or satisfy all or part of a lien, made after a notice of lien has been filed, is also outside the ban.',
+    ],
+    paperworkPoints: [
+      'Never send a New York waiver before or with a promise of payment — simultaneous with or after payment is the statutory pattern.',
+      'Record the payment timestamp and the waiver delivery timestamp together in your waiver log; the pair is what § 34 cares about.',
+      'Contract clauses that try to waive lien rights up front are void — but do not rely on that instead of reading what you sign.',
+    ],
+    verifiedDate: V,
+  },
+  {
+    name: 'Ohio',
+    slug: 'ohio',
+    checkoutUrl: 'https://buy.stripe.com/3cIcN79cA7Wk81o61gdQQ0R',
+    officialFormUrl: 'http://codes.ohio.gov/ohio-revised-code/chapter-1311',
+    keyRequirementsVerified: 'Ohio Rev. Code Ch. 1311 contains no prescribed mechanic\u2019s lien waiver form (verified by reading/searching the chapter: its waiver provisions are 1311.011 home construction and 1311.35 employee liens).',
+    notes: 'No-statutory-form state.',
+    verifyFlags: 'Phase 4 re-verified 2026-10-27 (official chapter read and searched).',
+    reviewStatus: 'verified',
+    statuteLabel: 'Rev. Code Chapter 1311 (esp. § 1311.011)',
+    hasStatutoryForm: false,
+    intro: 'Ohio\u2019s mechanic\u2019s lien chapter prescribes no waiver form — but for residential work it contains a paid-in-full rule that decides real disputes. If you do home construction in Ohio, § 1311.011 is the section that should shape how you paper a job.',
+    bullets: [
+      'Chapter 1311 prescribes no mechanic\u2019s lien waiver form. (The chapter\u2019s waiver provisions cover home construction contracts, § 1311.011, and employee liens, § 1311.35.)',
+      'On a home construction or home purchase contract, if the owner paid the original contractor in full before receiving a copy of an affidavit of mechanic\u2019s lien, no subcontractor, material supplier or laborer has a lien for that work (§ 1311.011(B)(1)).',
+      'An owner, part owner, lessee or lending institution may make payment jointly to the original contractor and a subcontractor, supplier or laborer as a condition to their giving lien releases (§ 1311.011(B)(7)).',
+    ],
+    paperworkPoints: [
+      'On Ohio residential jobs, your protection is speed and paper: serve and keep proof of every notice and affidavit, because the owner\u2019s full payment to the GC can cut off lien rights.',
+      'Track who has been paid on the job in your payment tracker — the (B)(1) rule turns on payment facts, not intentions.',
+      'Because there is no state form, any waiver you are handed is a private document: read every line, and keep the signed copy with the payment record.',
+    ],
+    verifiedDate: V,
+  },
+  {
+    name: 'North Carolina',
+    slug: 'north-carolina',
+    checkoutUrl: 'https://buy.stripe.com/8x228tgF26SgbdAblAdQQ0Q',
+    officialFormUrl: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_44A/GS_44A-12.html',
+    keyRequirementsVerified: 'G.S. 44A-12(f): an agreement to waive the right to file a claim of lien on real property, in anticipation of and in consideration for the awarding of a contract, is against public policy and unenforceable. No statutory waiver form.',
+    notes: 'No-statutory-form state.',
+    verifyFlags: 'Phase 5 re-verified 2026-10-27: codified GS 44A-12 page on ncleg.gov confirmed in live browser.',
+    reviewStatus: 'verified',
+    statuteLabel: 'G.S. § 44A-12(b) and (f)',
+    hasStatutoryForm: false,
+    intro: 'North Carolina prescribes no waiver form, but § 44A-12(f) draws a bright line at the start of a job: the right to file a claim of lien cannot be traded away to win the contract. The rest of § 44A-12 then runs on a clock — 120 days — that belongs on every North Carolina contractor\u2019s wall.',
+    bullets: [
+      'An agreement to waive the right to file a claim of lien on real property — or the right to serve a notice of claim of lien upon funds — made in anticipation of and in consideration for the awarding of any contract for an improvement is against public policy and unenforceable (G.S. § 44A-12(f)).',
+      'Subsection (f) does not prohibit subordination or release of a lien — what it bans is the advance waiver extracted as the price of getting the work.',
+      'Claims of lien on real property must be filed in the office of the clerk of superior court in each county where the property is located, not later than 120 days after the last furnishing of labor or materials by the person claiming the lien (§ 44A-12(a)–(b)).',
+    ],
+    paperworkPoints: [
+      'Put the 120-day last-furnishing deadline in your milestone tracker the day work starts, per county and per job.',
+      'If a contract conditions the award on waiving lien rights, that clause is what (f) addresses — raise it before signing, with an attorney.',
+      'Keep first- and last-furnishing dates documented (delivery tickets, daily logs); the filing clock runs from them.',
+    ],
+    verifiedDate: V,
+    sourceNote: 'The linked page is the codified text of G.S. \u00a7 44A-12 on the General Assembly\u2019s official site (ncleg.gov), confirmed in a live-browser check on 2026-10-27: subsection (f) and the 120-day filing rule in subsection (b) confirmed. Subsection (f) was originally added by Session Law 1983-888.',
+  },
+  {
+    name: 'Michigan',
+    slug: 'michigan',
+    officialFormUrl: 'https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-570-1115',
+    checkoutUrl: 'https://buy.stripe.com/cNicN71K8ekI3L89dsdQQ0N',
+    keyRequirementsVerified: 'MCL 570.1115(9): four waiver forms shall be used in substantially the following format. 570.1115(1): a waiver obtained as part of a contract is invalid except to the extent payment was actually made.',
+    notes: 'Statutory-form state.',
+    verifyFlags: 'Phase 5 re-verified 2026-10-27: official Michigan Legislature page confirmed in live browser.',
+    reviewStatus: 'verified',
+    statuteLabel: 'MCL 570.1115',
+    hasStatutoryForm: true,
+    intro: 'Michigan\u2019s Construction Lien Act does not merely offer waiver forms \u2014 \u00a7 115 of the Act (MCL 570.1115) prints four of them and ties each one to a payment event. In Michigan, the waiver you owe depends on exactly how much money has actually changed hands.',
+    bullets: [
+      'A person may not require, as part of a contract for an improvement, that the right to a construction lien be waived in advance of work performed; a waiver obtained that way is contrary to public policy and invalid, except to the extent that payment for labor and material furnished was actually made to the person giving the waiver (MCL 570.1115(1)). Accepting a promissory note or other evidence of debt does not by itself waive lien rights.',
+      'A lien claimant who receives full payment shall provide a full unconditional waiver; a claimant who receives partial payment shall, on request, provide a partial unconditional waiver for the amount received (subsections (2) and (3)).',
+      'A partial or full conditional waiver is effective upon payment of the amount indicated in the waiver (subsection (4)).',
+      'Subsection (9) prints the four forms \u2014 partial unconditional, partial conditional, full unconditional, full conditional \u2014 which \u201cshall be used in substantially the following format\u201d; each form ends with the warning: DO NOT SIGN BLANK OR INCOMPLETE FORMS. RETAIN A COPY.',
+    ],
+    paperworkPoints: [
+      'Track partial payments precisely: the partial unconditional waiver you owe covers the amount received, no more and no less.',
+      'Never sign a Michigan form with blanks \u2014 the statute prints that warning on the form itself.',
+      'Keep the payment record stapled to the waiver it triggered; Michigan waivers are payment-event documents.',
+    ],
+    verifiedDate: V,
+  },
+  {
+    name: 'Pennsylvania',
+    slug: 'pennsylvania',
+    officialFormUrl: 'https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&yr=1963&sessInd=0&smthLwInd=0&act=497&chpt=4&sctn=1&subsctn=0',
+    checkoutUrl: 'https://buy.stripe.com/dRmaEZ9cAdgEdlIcpEdQQ0S',
+    keyRequirementsVerified: '49 P.S. 1401 (Act 497 of 1963, Sec. 401): residential waiver by signed written instrument; nonresidential waiver void unless given in consideration for payment actually received. No statutory waiver form.',
+    notes: 'No-statutory-form state; residential/nonresidential split.',
+    verifyFlags: 'Phase 5 re-verified 2026-10-27: official palegis.us unconsolidated statute page confirmed in live browser.',
+    reviewStatus: 'verified',
+    statuteLabel: '49 P.S. \u00a7 1401 (Mechanics\u2019 Lien Law of 1963, Act 497, \u00a7 401)',
+    hasStatutoryForm: false,
+    intro: 'Pennsylvania splits lien waivers in two at \u00a7 401 of the Mechanics\u2019 Lien Law of 1963 (49 P.S. \u00a7 1401): residential work follows one rule, everything else follows a stricter one. Knowing which side of that line your job sits on is the whole game.',
+    bullets: [
+      'Residential property: a contractor or subcontractor may waive the right to file a claim by a written instrument signed by him \u2014 or by conduct that operates equitably to estop him from filing a claim (subsection (a)).',
+      'Nonresidential buildings: a contractor\u2019s waiver of lien rights is against public policy, unlawful and void unless it is given in consideration for payment for the work, services, materials or equipment provided, and only to the extent that payment is actually received (subsection (b)(1)).',
+      'The same payment-actually-received rule governs a subcontractor\u2019s waiver \u2014 with one addition: a subcontractor waiver is not void on that ground if the contractor has posted a bond guaranteeing payment for labor and materials provided by subcontractors (subsection (b)(2)).',
+      'Pennsylvania prescribes no statutory waiver form; the section regulates when a waiver counts, not what it must look like.',
+    ],
+    paperworkPoints: [
+      'Classify every job residential vs. nonresidential in your project file before any waiver is signed \u2014 the rule that applies depends on it.',
+      'On nonresidential work, tie each waiver to proof of the payment actually received; a waiver ahead of the money is void, not just risky.',
+      'If you are a subcontractor, ask whether a payment bond is posted \u2014 it changes the waiver analysis under (b)(2).',
+    ],
+    verifiedDate: V,
+  },
+  {
+    name: 'Georgia',
+    slug: 'georgia',
+    officialFormUrl: 'http://www.lexisnexis.com/hottopics/gacode',
+    checkoutUrl: 'https://buy.stripe.com/9B614p9cAccA3L8fBQdQQ0L',
+    keyRequirementsVerified: 'O.C.G.A. 44-14-366(d) interim and (e) final statutory waiver forms; (a) advance waiver null and void; (g)(2) payment conclusively deemed made 90 days after execution unless the claimant files an affidavit of nonpayment or a claim of lien.',
+    notes: 'Statutory-form state; official code published via LexisNexis for the General Assembly.',
+    verifyFlags: 'Phase 5 re-verified 2026-10-27: full section read on the official LexisNexis code publication (current through the 2026 Special Session).',
+    reviewStatus: 'verified',
+    statuteLabel: 'O.C.G.A. \u00a7 44-14-366',
+    hasStatutoryForm: true,
+    intro: 'Georgia has the sharpest clock in this entire catalog. Its two statutory waiver forms look final the moment you sign them \u2014 but under \u00a7 44-14-366 the waiver is only conclusively treated as paid after 90 days, and only if you stay silent. Georgia contractors live or die by that affidavit deadline.',
+    bullets: [
+      'A right to claim a lien or a claim upon a bond may not be waived in advance of furnishing labor, services or materials; an advance waiver is null, void and unenforceable (subsection (a)).',
+      'No statement purporting to waive or release a lien or bond claim is enforceable unless it is on one of the prescribed forms, duly executed, and the claimant has received payment as provided in the section (subsection (b)).',
+      'Two forms are prescribed: the Interim Waiver and Release upon Payment (subsection (d)) and the Unconditional Waiver and Release upon Final Payment (subsection (e)), each printed in boldface capital letters in at least 12-point font.',
+      'The amount in a waiver is conclusively deemed paid in full at the earliest of: actual receipt of funds; the claimant\u2019s separate written acknowledgment of payment in full; or 90 days after execution \u2014 unless before that period expires the claimant files a claim of lien or an Affidavit of Nonpayment in the county where the property is located (subsection (g)(2)). The forms themselves print that 90-day warning.',
+    ],
+    paperworkPoints: [
+      'Calendar the 90-day affidavit deadline the day you sign any Georgia waiver \u2014 if the money never arrives, that filing is what preserves your rights.',
+      'Keep proof of actual receipt separate from the waiver; receipt, acknowledgment, or the 90 days \u2014 one of the three will decide whether the waiver holds.',
+      'Georgia waivers release lien and bond rights only, not your other contract claims \u2014 but do not test that boundary without an attorney.',
+    ],
+    verifiedDate: V,
+    sourceNote: 'Georgia publishes the Official Code of Georgia Annotated through LexisNexis: the General Assembly\u2019s site (legis.ga.gov) links \u201cGeorgia Code\u201d to this official public-access publication, maintained by LexisNexis for the Georgia Code Revision Commission. There is no stable deep link to a single section, so the link opens the code\u2019s front door \u2014 from there go to Title 44, Chapter 14, \u00a7 44-14-366. The full section was read and verified there on 2026-10-27, current through the 2026 Special Session.',
+  },
+];
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.

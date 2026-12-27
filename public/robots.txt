@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://waiver-desk.quotiesai.com/sitemap.xml

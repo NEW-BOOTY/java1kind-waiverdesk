@@ -1,0 +1,57 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Your download — WaiverDesk" description="Download your WaiverDesk pack after checkout.">
+  <h1>Your download</h1>
+  <p id="dl-status">Checking your purchase…</p>
+  <p id="dl-action" hidden>
+    <a id="dl-button" href="#" download>Download your pack (.zip)</a>
+  </p>
+  <p id="dl-help">
+    This page opens automatically right after Stripe checkout. Your download
+    link stays active for 7 days. If you paid and this page cannot find your
+    purchase after a minute, keep your Stripe receipt — it identifies your
+    order — and contact the seller through the receipt.
+  </p>
+  <script is:inline>
+    (function () {
+      var statusEl = document.getElementById('dl-status');
+      var actionEl = document.getElementById('dl-action');
+      var button = document.getElementById('dl-button');
+      var params = new URLSearchParams(window.location.search);
+      var sessionId = params.get('session_id') || '';
+      if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) {
+        statusEl.textContent = 'No checkout session found in this link. Open this page from the link shown right after your payment.';
+        return;
+      }
+      var attempts = 0;
+      function poll() {
+        attempts += 1;
+        fetch('/api/session-status?session_id=' + encodeURIComponent(sessionId))
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.ready) {
+              statusEl.textContent = 'Payment confirmed: ' + (data.title || 'your pack') + ' is ready.';
+              button.href = '/api/session-download?session_id=' + encodeURIComponent(sessionId);
+              actionEl.hidden = false;
+            } else if (data.reason === 'refunded') {
+              statusEl.textContent = 'This order was refunded, so the download is no longer available.';
+            } else if (data.reason === 'expired') {
+              statusEl.textContent = 'This download link has expired (7 days after purchase).';
+            } else if (attempts < 20) {
+              statusEl.textContent = 'Confirming your payment with Stripe…';
+              setTimeout(poll, 3000);
+            } else {
+              statusEl.textContent = 'Still confirming. Refresh this page in a moment — your link stays valid for 7 days.';
+            }
+          })
+          .catch(function () {
+            if (attempts < 20) { setTimeout(poll, 3000); }
+          });
+      }
+      poll();
+    })();
+  </script>
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

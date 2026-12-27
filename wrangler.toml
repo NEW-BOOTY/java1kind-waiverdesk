@@ -1,0 +1,18 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+# WaiverDesk — Cloudflare config (foundation only; nothing is deployed in Phase 2).
+name = "waiverdesk"
+compatibility_date = "2026-10-27"
+pages_build_output_dir = "dist"
+
+# D1 database created in Phase 5 (2026-10-27); migrations 0001-0006 applied
+# and verified live (11 published states / 12 active products / 11 sources).
+[[d1_databases]]
+binding = "DB"
+database_name = "waiverdesk"
+database_id = "9b0e631a-507a-4df2-bbe9-8184b82b6983"
+
+# R2 bucket for private product files (Phase 5 fulfillment, 2026-10-27).
+[[r2_buckets]]
+binding = "PRODUCTS"
+bucket_name = "waiverdesk-products"
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

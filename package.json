@@ -1,0 +1,20 @@
+{
+  "copyright": "Copyright \u00a9 2026 Devin B. Royal. All Rights Reserved.",
+  "dependencies": {
+    "astro": "^4.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "typescript": "^5.6.0"
+  },
+  "name": "waiverdesk",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "check": "astro check",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "version": "0.2.0"
+}

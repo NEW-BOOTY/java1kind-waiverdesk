@@ -1,0 +1,17 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../../layouts/Base.astro';
+// Administrative dashboard shell. Every metric shows its real state:
+// no data source is connected in Phase 3, so every value is Unavailable.
+// Fabricated figures are never rendered.
+const metrics = ['Total revenue','Monthly recurring revenue','Active subscribers','One-time purchases','Refunds','Website visitors','Conversion rate','Top-performing states','Top-performing products','Failed payments','Product delivery failures','Source verification alerts','Search performance'];
+---
+<Base title="Administrative Dashboard — WaiverDesk" description="WaiverDesk administrative dashboard.">
+  <h1>Administrative Dashboard</h1>
+  <p><strong>Restricted.</strong> In production this area requires authenticated, role-authorized access and is not linked publicly. This foundation shell renders the metric layout with honest states only.</p>
+  <table>
+    <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+    <tbody>{metrics.map((m) => <tr><td>{m}</td><td>Unavailable — no data source connected yet</td></tr>)}</tbody>
+  </table>
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

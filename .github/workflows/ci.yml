@@ -1,0 +1,29 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci || npm install
+      - name: Service tests + product generator smoke test
+        run: |
+          python3 tests/test_service.py
+          pip install -q openpyxl python-docx reportlab
+          python3 products/generate_products.py
+      - name: Publish gate + schema checks
+        run: |
+          python3 scripts/import_phase1.py
+          python3 -c "import sqlite3; db=sqlite3.connect(':memory:'); db.executescript(open('db/migrations/0001_init.sql').read()); db.executescript(open('db/seed.sql').read()); n=db.execute('SELECT COUNT(*) FROM states WHERE is_published=1').fetchone()[0]; assert n==0, 'publish gate violated'; print('gate ok, published =', n)"
+      - run: npm run build
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

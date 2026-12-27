@@ -1,0 +1,74 @@
+{
+  "texas": {
+    "product": "prod_Vf1g7xEFP2tSar",
+    "price": "price_1UdhdFRaGs0uOYmYwaDtJtWf",
+    "payment_link": "plink_1UdhdFRaGs0uOYmYAUrYRB54",
+    "url": "https://buy.stripe.com/cNi5kFcoMa4sdlI0GWdQQ06"
+  },
+  "arizona": {
+    "product": "prod_Vf1gZ4PMPLIQpN",
+    "price": "price_1UdhdHRaGs0uOYmYcRsDOoz1",
+    "payment_link": "plink_1UdhdIRaGs0uOYmYARevLXUB",
+    "url": "https://buy.stripe.com/14A7sNagE2C081o9dsdQQ07"
+  },
+  "california": {
+    "product": "prod_Vf1gIEFCV69ALq",
+    "price": "price_1UdhdJRaGs0uOYmYia7WBbdP",
+    "payment_link": "plink_1UdhdKRaGs0uOYmYIIw2z0Y7",
+    "url": "https://buy.stripe.com/3cI28t60ofoMdlI2P4dQQ08"
+  },
+  "florida": {
+    "product": "prod_Vf1gX3x2QCtYJA",
+    "price": "price_1UdhdMRaGs0uOYmYyLG8VE5d",
+    "payment_link": "plink_1UdhdNRaGs0uOYmYwca0cNdG",
+    "url": "https://buy.stripe.com/14A3cx3Sg1xW5TgfBQdQQ09"
+  },
+  "illinois": {
+    "product": "prod_Vf1geV25UAK1lc",
+    "price": "price_1UdhdORaGs0uOYmYnhCzp4VX",
+    "payment_link": "plink_1UdhdPRaGs0uOYmY3OIDO6Q6",
+    "url": "https://buy.stripe.com/9B600l9cA6SgftQ61gdQQ0a"
+  },
+  "new-york": {
+    "product": "prod_Vf1g5mDi6b2O39",
+    "price": "price_1UdhdTRaGs0uOYmYHQnWtoP7",
+    "payment_link": "plink_1UdhdURaGs0uOYmYwgnf1bn6",
+    "url": "https://buy.stripe.com/14AbJ388w0tS5Tg0GWdQQ0c"
+  },
+  "ohio": {
+    "product": "prod_Vf1g9v9tP3eodw",
+    "price": "price_1UdhdXRaGs0uOYmYtfIBOdt9",
+    "payment_link": "plink_1UdhdYRaGs0uOYmYuaVYjmJ9",
+    "url": "https://buy.stripe.com/00w7sN74sb8w4Pc9dsdQQ0e"
+  },
+  "north-carolina": {
+    "product": "prod_Vf1gpYYogSTayZ",
+    "price": "price_1UdhdVRaGs0uOYmYq99RMHi3",
+    "payment_link": "plink_1UdhdWRaGs0uOYmYOJyMZ8Vl",
+    "url": "https://buy.stripe.com/aFaeVfcoMccAchEdtIdQQ0d"
+  },
+  "multi-state-bundle": {
+    "product": "prod_Vf1h4vPb9knkDG",
+    "price": "price_1UdhdfRaGs0uOYmYdckdQmFB",
+    "payment_link": "plink_1UdhdfRaGs0uOYmY1IPeriuG",
+    "url": "https://buy.stripe.com/9B6cN7fAY90o95s2P4dQQ0h"
+  },
+  "michigan": {
+    "product": "prod_Vf1gxWR8ZLMmUD",
+    "price": "price_1UdhdRRaGs0uOYmYWfypZ30K",
+    "payment_link": "plink_1UdhdRRaGs0uOYmYQ6Dbn7KQ",
+    "url": "https://buy.stripe.com/fZudRbagE0tSa9w61gdQQ0b"
+  },
+  "pennsylvania": {
+    "product": "prod_Vf1gPzOJx3ROW2",
+    "price": "price_1UdhdaRaGs0uOYmYO6ON04Ku",
+    "payment_link": "plink_1UdhdbRaGs0uOYmY2aLlzmaL",
+    "url": "https://buy.stripe.com/9B6bJ3fAY5Oc95s9dsdQQ0f"
+  },
+  "georgia": {
+    "product": "prod_Vf1hXwWTHLTSMN",
+    "price": "price_1UdhdcRaGs0uOYmYd5PCI4JS",
+    "payment_link": "plink_1UdhddRaGs0uOYmYXDaPb5Js",
+    "url": "https://buy.stripe.com/bJe9AV74sa4s95sfBQdQQ0g"
+  }
+}

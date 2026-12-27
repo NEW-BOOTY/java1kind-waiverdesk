@@ -1,0 +1,169 @@
+{
+  "database": "waiverdesk",
+  "database_id": "9b0e631a-507a-4df2-bbe9-8184b82b6983",
+  "table": "products",
+  "column": "external_checkout_url",
+  "captured_at": "2026-11-24T19:02:12.970572+00:00",
+  "note": "Pre-swap backup of live D1 checkout URLs (old Stripe account), taken before the 2026-11-24 approved new-account link swap.",
+  "rows": [
+    {
+      "slug": "arizona-starter-pack",
+      "title": "WaiverDesk Arizona Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/3cI7sM2sl8PJgKO4vcgA80a",
+      "is_active": 1
+    },
+    {
+      "slug": "california-starter-pack",
+      "title": "WaiverDesk California Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/14A3cw5Ex9TN9im9PwgA80b",
+      "is_active": 1
+    },
+    {
+      "slug": "florida-starter-pack",
+      "title": "WaiverDesk Florida Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/eVqeVe3wp1nh2TY1j0gA80c",
+      "is_active": 1
+    },
+    {
+      "slug": "georgia-starter-pack",
+      "title": "WaiverDesk Georgia Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/eVq14oeb3c1V3Y23r8gA80k",
+      "is_active": 1
+    },
+    {
+      "slug": "illinois-starter-pack",
+      "title": "WaiverDesk Illinois Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/6oUdRaff75Dx7aebXEgA80d",
+      "is_active": 1
+    },
+    {
+      "slug": "michigan-starter-pack",
+      "title": "WaiverDesk Michigan Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/00w8wQaYR0jd1PU0eWgA80i",
+      "is_active": 1
+    },
+    {
+      "slug": "multi-state-bundle",
+      "title": "WaiverDesk Multi-State Bundle (8 Verified States)",
+      "price_cents": 4900,
+      "external_checkout_url": "https://buy.stripe.com/7sY4gAaYR6HBcuy0eWgA80h",
+      "is_active": 1
+    },
+    {
+      "slug": "new-york-starter-pack",
+      "title": "WaiverDesk New York Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/7sYcN64At2rlcuy5zggA80e",
+      "is_active": 1
+    },
+    {
+      "slug": "north-carolina-starter-pack",
+      "title": "WaiverDesk North Carolina Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/dRm00kff71nh7ae1j0gA80g",
+      "is_active": 1
+    },
+    {
+      "slug": "ohio-starter-pack",
+      "title": "WaiverDesk Ohio Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/00wdRac2VaXR8ei3r8gA80f",
+      "is_active": 1
+    },
+    {
+      "slug": "pennsylvania-starter-pack",
+      "title": "WaiverDesk Pennsylvania Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/aFa3cwd6Zgibcuyd1IgA80j",
+      "is_active": 1
+    },
+    {
+      "slug": "texas-starter-pack",
+      "title": "WaiverDesk Texas Contractor Starter Pack",
+      "price_cents": 900,
+      "external_checkout_url": "https://buy.stripe.com/eVqcN67MFc1V1PU4vcgA809",
+      "is_active": 1
+    }
+  ],
+  "new_account_links_file": "~/workspace/stripe-build/waiverdesk-new-account.json",
+  "new_links": {
+    "Texas": {
+      "slug": "texas-starter-pack",
+      "link": "https://buy.stripe.com/cNi5kFcoMa4sdlI0GWdQQ06",
+      "product": "prod_Vf1g7xEFP2tSar",
+      "price": "price_1UdhdFRaGs0uOYmYwaDtJtWf"
+    },
+    "Arizona": {
+      "slug": "arizona-starter-pack",
+      "link": "https://buy.stripe.com/14A7sNagE2C081o9dsdQQ07",
+      "product": "prod_Vf1gZ4PMPLIQpN",
+      "price": "price_1UdhdHRaGs0uOYmYcRsDOoz1"
+    },
+    "California": {
+      "slug": "california-starter-pack",
+      "link": "https://buy.stripe.com/3cI28t60ofoMdlI2P4dQQ08",
+      "product": "prod_Vf1gIEFCV69ALq",
+      "price": "price_1UdhdJRaGs0uOYmYia7WBbdP"
+    },
+    "Florida": {
+      "slug": "florida-starter-pack",
+      "link": "https://buy.stripe.com/14A3cx3Sg1xW5TgfBQdQQ09",
+      "product": "prod_Vf1gX3x2QCtYJA",
+      "price": "price_1UdhdMRaGs0uOYmYyLG8VE5d"
+    },
+    "Illinois": {
+      "slug": "illinois-starter-pack",
+      "link": "https://buy.stripe.com/9B600l9cA6SgftQ61gdQQ0a",
+      "product": "prod_Vf1geV25UAK1lc",
+      "price": "price_1UdhdORaGs0uOYmYnhCzp4VX"
+    },
+    "Michigan": {
+      "slug": "michigan-starter-pack",
+      "link": "https://buy.stripe.com/fZudRbagE0tSa9w61gdQQ0b",
+      "product": "prod_Vf1gxWR8ZLMmUD",
+      "price": "price_1UdhdRRaGs0uOYmYWfypZ30K"
+    },
+    "New York": {
+      "slug": "new-york-starter-pack",
+      "link": "https://buy.stripe.com/14AbJ388w0tS5Tg0GWdQQ0c",
+      "product": "prod_Vf1g5mDi6b2O39",
+      "price": "price_1UdhdTRaGs0uOYmYHQnWtoP7"
+    },
+    "North Carolina": {
+      "slug": "north-carolina-starter-pack",
+      "link": "https://buy.stripe.com/aFaeVfcoMccAchEdtIdQQ0d",
+      "product": "prod_Vf1gpYYogSTayZ",
+      "price": "price_1UdhdVRaGs0uOYmYq99RMHi3"
+    },
+    "Ohio": {
+      "slug": "ohio-starter-pack",
+      "link": "https://buy.stripe.com/00w7sN74sb8w4Pc9dsdQQ0e",
+      "product": "prod_Vf1g9v9tP3eodw",
+      "price": "price_1UdhdXRaGs0uOYmYtfIBOdt9"
+    },
+    "Pennsylvania": {
+      "slug": "pennsylvania-starter-pack",
+      "link": "https://buy.stripe.com/9B6bJ3fAY5Oc95s9dsdQQ0f",
+      "product": "prod_Vf1gPzOJx3ROW2",
+      "price": "price_1UdhdaRaGs0uOYmYO6ON04Ku"
+    },
+    "Georgia": {
+      "slug": "georgia-starter-pack",
+      "link": "https://buy.stripe.com/bJe9AV74sa4s95sfBQdQQ0g",
+      "product": "prod_Vf1hXwWTHLTSMN",
+      "price": "price_1UdhdcRaGs0uOYmYd5PCI4JS"
+    },
+    "Bundle": {
+      "slug": "multi-state-bundle",
+      "link": "https://buy.stripe.com/9B6cN7fAY90o95s2P4dQQ0h",
+      "product": "prod_Vf1h4vPb9knkDG",
+      "price": "price_1UdhdfRaGs0uOYmYdckdQmFB"
+    }
+  }
+}

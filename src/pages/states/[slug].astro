@@ -1,0 +1,49 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../../layouts/Base.astro';
+import { isPublishable } from '../../lib/states';
+import { PUBLISHED_STATES, type PublishedState } from '../../lib/state-pages';
+import { gumroadUrlFor } from '../../lib/gumroad';
+// Phase 4: pages are generated only for states in PUBLISHED_STATES — each
+// was re-verified against its official source (PHASE4_VERIFICATION.md).
+export function getStaticPaths() {
+  return PUBLISHED_STATES.filter(isPublishable).map((s) => ({ params: { slug: s.slug }, props: { state: s } }));
+}
+interface Props { state: PublishedState; }
+const { state } = Astro.props;
+const gumroadUrl = gumroadUrlFor(`${state.slug}-starter-pack`);
+const others = PUBLISHED_STATES.filter((s) => s.slug !== state.slug).slice(0, 3);
+---
+<Base title={`${state.name} Contractor Lien Waiver Resources — WaiverDesk`} description={`${state.name} lien waiver rules summarized from the official source (${state.statuteLabel}), verified ${state.verifiedDate}. Contractor paperwork pack. Not legal advice.`}>
+  <h1>{state.name} — Contractor Lien Waiver Resources</h1>
+  <p>{state.intro}</p>
+
+  <h2>What the official source states</h2>
+  <p><strong>Official source:</strong> {state.statuteLabel} — <a href={state.officialFormUrl}>{state.officialFormUrl}</a></p>
+  <ul>
+    {state.bullets.map((b) => <li>{b}</li>)}
+  </ul>
+  {state.sourceNote && <p><em>Source note: {state.sourceNote}</em></p>}
+  <p><em>Verified against the official source on {state.verifiedDate}. This page is a plain-language summary, not the statute and not legal advice.</em></p>
+
+  <h2>What this means for your paperwork</h2>
+  <ul>
+    {state.paperworkPoints.map((p) => <li>{p}</li>)}
+  </ul>
+
+  <h2>{state.name} Contractor Paperwork Pack</h2>
+  <p>The {state.name} Starter Pack contains editable invoice, estimate, and change-order templates, a contractor checklist, payment tracker, waiver log, and an Official Form Reference Guide for {state.statuteLabel}. {state.hasStatutoryForm
+    ? <>Where {state.name} prescribes a statutory waiver form, the pack links to the official form at the source above — it does not substitute one.</>
+    : <>{state.name} prescribes no statutory waiver form, so the pack focuses on the trackers, checklists and document discipline that keep your lien rights documented.</>}
+  </p>
+  <p>See the <a href="/catalog/">catalog</a> for pack status and contents.</p>
+  {state.checkoutUrl && <p><a href={state.checkoutUrl}><strong>Buy the {state.name} Starter Pack — $6 (secure Stripe checkout)</strong></a></p>}
+  {gumroadUrl && <p><a href={gumroadUrl}><strong>Buy the {state.name} Starter Pack — $6 on Gumroad</strong></a></p>}
+
+  <h2>Other verified states</h2>
+  <ul>
+    {others.map((s) => <li><a href={`/states/${s.slug}/`}>{s.name} lien waiver resources</a></li>)}
+    <li><a href="/states/">All states directory</a></li>
+  </ul>
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

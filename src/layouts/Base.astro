@@ -1,0 +1,33 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Disclaimer from '../components/Disclaimer.astro';
+interface Props { title: string; description: string; canonical?: string; }
+const { title, description, canonical } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/">WaiverDesk</a> · <a href="/states/">States</a> · <a href="/forms/">Forms</a> · <a href="/catalog/">Catalog</a> · <a href="/pricing/">Pricing</a> · <a href="/membership/">Membership</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/faq/">FAQ</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+      <Disclaimer />
+    </main>
+    <footer>
+      <p>© 2026 WaiverDesk. All rights reserved.</p>
+      <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="/legal-disclaimer/">Legal Disclaimer</a></p>
+    </footer>
+  </body>
+</html>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

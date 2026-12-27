@@ -1,0 +1,16 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../../layouts/Base.astro';
+import { PUBLISHED_STATES } from '../../lib/state-pages';
+// Phase 4: lists exactly the states that passed official-source
+// re-verification. Researched-but-held states are named honestly below.
+const publishedStates = PUBLISHED_STATES;
+---
+<Base title="All States — WaiverDesk" description="State-by-state contractor paperwork directory. Pages are published only after official-source verification.">
+  <h1>All States Directory</h1>
+  <p>Each page below was verified against that state's official source on the date shown on the page. No page is published with unverified legal information.</p>
+  <ul>{publishedStates.map((s) => <li><a href={`/states/${s.slug}/`}>{s.name}</a> — {s.statuteLabel}</li>)}</ul>
+  <h2>More states in research</h2>
+  <p>All 11 researched starter states are now published above. The remaining 39 states have not been researched yet and are flagged do-not-publish in the research data until each passes the same official-source verification.</p>
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

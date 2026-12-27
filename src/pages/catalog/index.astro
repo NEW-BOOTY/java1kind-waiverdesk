@@ -1,0 +1,43 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../../layouts/Base.astro';
+import { GUMROAD_URLS } from '../../lib/gumroad';
+const gumroadEntries = Object.entries(GUMROAD_URLS);
+---
+<Base title="Product Catalog — WaiverDesk" description="WaiverDesk Contractor Paperwork Packs: per-state starter packs and a nationwide bundle. Released state by state after official-source verification; checkout opens in the payments phase.">
+  <h1>Product Catalog</h1>
+  <p><strong>Status: released for verified states — live checkout via Stripe.</strong> A pack is released only when its state's page has passed final official-source verification. After payment, your download is delivered by email.</p>
+  <h2>Released — 11 states (verified 2026-10-27) — $6 each</h2>
+  <ul>
+    <li><a href="/states/arizona/">Arizona</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/fZu8wR1K86Sg0yWblAdQQ0I">Buy $6</a></li>
+    <li><a href="/states/california/">California</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/bJe14p1K86Sg95scpEdQQ0J">Buy $6</a></li>
+    <li><a href="/states/texas/">Texas</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/8x2cN73Sgb8w95s1L0dQQ0T">Buy $6</a></li>
+    <li><a href="/states/florida/">Florida</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/cNidRb9cAdgE4Pc89odQQ0K">Buy $6</a></li>
+    <li><a href="/states/illinois/">Illinois</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/00w4gB74s7WkdlI4XcdQQ0M">Buy $6</a></li>
+    <li><a href="/states/new-york/">New York</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/14AcN71K85Oc6XkfBQdQQ0P">Buy $6</a></li>
+    <li><a href="/states/ohio/">Ohio</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/3cIcN79cA7Wk81o61gdQQ0R">Buy $6</a></li>
+    <li><a href="/states/north-carolina/">North Carolina</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/8x228tgF26SgbdAblAdQQ0Q">Buy $6</a></li>
+    <li><a href="/states/michigan/">Michigan</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/cNicN71K8ekI3L89dsdQQ0N">Buy $6</a></li>
+    <li><a href="/states/pennsylvania/">Pennsylvania</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/dRmaEZ9cAdgEdlIcpEdQQ0S">Buy $6</a></li>
+    <li><a href="/states/georgia/">Georgia</a> Contractor Starter Pack — 15 files — <a href="https://buy.stripe.com/9B614p9cAccA3L8fBQdQQ0L">Buy $6</a></li>
+  </ul>
+  <h2>Best value — Multi-State Bundle v1.1 — $32</h2>
+  <ul>
+    <li>Generic contractor templates plus the Official Form Reference Guides for exactly the 11 verified states above: 35 files. It replaces the earlier all-researched-states bundle, which was never released because it contained states still in verification. <a href="https://buy.stripe.com/aFaaEZgF2dgEftQ1L0dQQ0O">Buy the bundle $32</a></li>
+  </ul>
+  {gumroadEntries.length > 0 && (
+    <>
+      <h2>Also available on Gumroad</h2>
+      <p>The same packs, same prices, delivered by Gumroad:</p>
+      <ul>
+        {gumroadEntries.map(([slug, url]) => (
+          <li><a href={url}>WaiverDesk {slug.replace(/-/g, ' ')} — on Gumroad</a></li>
+        ))}
+      </ul>
+    </>
+  )}
+  <h2>Planned — not available, not sold</h2>
+  <ul><li>State Contractor Professional Packs and the Updates / Business memberships — planned products. Prices shown on the pricing page are hypotheses under test, not offers.</li></ul>
+  <p>Every released pack includes instructions, source references, version, last-verified date, disclaimer, and license terms. Where a state prescribes a statutory waiver form, the pack links to the official form — it does not substitute one.</p>
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}
